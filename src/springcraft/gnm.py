@@ -76,7 +76,7 @@ class GNM:
         else:
             if len(masses) != atoms.array_length():
                 raise IndexError(
-                    f"{len(masses)} masses for " f"{atoms.array_length()} atoms given"
+                    f"{len(masses)} masses for {atoms.array_length()} atoms given"
                 )
             if np.any(masses == 0):
                 raise ValueError("Masses must not be 0")
