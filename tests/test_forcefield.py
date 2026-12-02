@@ -157,12 +157,7 @@ def test_tabulated_forcefield_inhomogeneous(atoms):
     interactions for each type of amino acid is chosen randomly.
     Each matrix element is checked in a non-vectorized manner.
     """
-    aa_list = [
-        seq.ProteinSequence.convert_letter_1to3(letter)
-        # Omit ambiguous amino acids and stop signal
-        for letter in seq.ProteinSequence.alphabet.get_symbols()[:20]
-    ]
-    aa_to_index = {aa: i for i, aa in enumerate(aa_list)}
+    aa_to_index = springcraft.forcefield.AA_TO_INDEX
     # Maps pos-specific indices to type-specific_indices
     mapping = np.array([aa_to_index[aa] for aa in atoms.res_name])
 

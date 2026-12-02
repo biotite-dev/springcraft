@@ -26,10 +26,17 @@ DATA_DIR = join(dirname(realpath(__file__)), "data")
 
 
 N_AMINO_ACIDS = 20
+
+# Changes to Protein Alphabet in Biotite 2.0
+PROTEIN_ALPHABET_BIOTITE = getattr(
+    seq.ProteinSequence,
+    "alphabet_unambiguous",
+    "alphabet"
+)
 AA_LIST = [
     seq.ProteinSequence.convert_letter_1to3(letter)
     # Omit ambiguous amino acids and stop signal
-    for letter in seq.ProteinSequence.alphabet.get_symbols()[:N_AMINO_ACIDS]
+    for letter in PROTEIN_ALPHABET_BIOTITE.get_symbols()[:N_AMINO_ACIDS]
 ]
 AA_TO_INDEX = {aa: i for i, aa in enumerate(AA_LIST)}
 
