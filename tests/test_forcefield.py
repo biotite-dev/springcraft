@@ -1,6 +1,5 @@
 from os.path import join
 
-import biotite.sequence as seq
 import biotite.structure as struc
 import biotite.structure.io.pdb as pdb
 import numpy as np
