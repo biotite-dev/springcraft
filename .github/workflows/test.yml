@@ -18,9 +18,13 @@ jobs:
     - name: Lint code base
       run: ruff check
   test:
-    name: Testing
+    name: Testing (${{ matrix.biotite }})
 
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        biotite: ["biotite==1.0.*", "biotite==1.*", "biotite"]
     defaults:
       run:
         shell: bash -l {0}
@@ -37,6 +41,6 @@ jobs:
       - name: Building distribution
         run: poetry build -f wheel
       - name: Installing distribution
-        run: pip install ./dist/*.whl
+        run: pip install ./dist/*.whl "${{ matrix.biotite }}"
       - name: Testing code
         run: pytest
