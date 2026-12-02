@@ -31,7 +31,7 @@ N_AMINO_ACIDS = 20
 PROTEIN_ALPHABET_BIOTITE = getattr(
     seq.ProteinSequence,
     "alphabet_unambiguous",
-    "alphabet"
+    seq.ProteinSequence.alphabet
 )
 AA_LIST = [
     seq.ProteinSequence.convert_letter_1to3(letter)
